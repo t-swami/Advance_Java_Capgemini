@@ -1,0 +1,14 @@
+1771914452364	Rename resource 'page.html'
+1771930022654	Copy file
+1771931968694	Delete element
+1772080288676	Move 'view' to 'webapp'
+1772080407296	Move 'view' to 'WEB-INF'
+1772081460023	Move 'display.jsp' to 'view'
+1772081463840	Move 'display2.jsp' to 'view'
+1772081466658	Move 'index.jsp' to 'view'
+1772081469085	Move 'login.jsp' to 'view'
+1772081471301	Move 'logout.jsp' to 'view'
+1772081473785	Move 'page.jsp' to 'view'
+1772081476318	Move 'register.jsp' to 'view'
+1772081502809	Move 'index.jsp' to 'WEB-INF'
+1772081654843	Move 'index.jsp' to 'webapp'

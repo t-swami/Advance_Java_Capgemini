@@ -1,0 +1,39 @@
+package com.lpu.mvcController;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.lpu.entities.Customer;
+import com.lpu.services.CustomerService;
+
+@Controller
+@Component
+public class MyController {
+	
+	@Autowired
+	public CustomerService cs;
+	
+	@RequestMapping("/register")
+	public String regis(Model m) {
+		m.addAttribute("customer", new Customer());
+		return "register";
+	}
+	
+	@RequestMapping("/save")
+	public String reg(@ModelAttribute("customer") Customer customer) {
+		cs.registerCustomer(customer);
+		return "login";
+	}
+	
+	@RequestMapping("/checkLogin")
+	public String clogin(@RequestParam("email") String email, @RequestParam("customer_id") int customer_id) {
+		boolean b = cs.checkLogin(email, customer_id);
+		if(b) return "home";
+		else return "error";
+	}
+}

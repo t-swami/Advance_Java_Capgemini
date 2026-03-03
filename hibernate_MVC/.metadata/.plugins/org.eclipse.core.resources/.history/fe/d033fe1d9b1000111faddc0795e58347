@@ -1,0 +1,20 @@
+package com.lpu.example;
+
+import java.util.List;
+
+import com.lpu.example.Orders;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+
+@Entity
+public class Customer {
+	@Id
+	private int customer_id;
+	private String name;
+	private String email;
+	private String Address;
+	@OneToMany
+	private List<Orders> orders;
+}

@@ -1,0 +1,55 @@
+package com.lpu.dao;
+
+import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Autowired;
+
+import com.lpu.entities.Customer;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+
+@Component
+public class CustomerDao {
+
+    @Autowired
+    private EntityManagerFactory emf;
+
+    public Customer saveCustomer(Customer c) {
+        EntityManager em = emf.createEntityManager();
+        em.getTransaction().begin();
+        em.persist(c);
+        em.getTransaction().commit();
+        em.close();
+        return c;
+    }
+
+    public Customer findCustomerById(int id) {
+        EntityManager em = emf.createEntityManager();
+        Customer c = em.find(Customer.class, id);
+        em.close();
+        return c;
+    }
+
+    public void updateCustomerEmail(int id, String email) {
+        EntityManager em = emf.createEntityManager();
+        Customer c = em.find(Customer.class, id);
+
+        em.getTransaction().begin();
+        if (c != null) {
+            c.setEmail(email);
+            em.merge(c);
+        }
+        em.getTransaction().commit();
+        em.close();
+    }
+
+    public void deleteCustomerById(int id) {
+        EntityManager em = emf.createEntityManager();
+        Customer c = em.find(Customer.class, id);
+
+        em.getTransaction().begin();
+        if (c != null) em.remove(c);
+        em.getTransaction().commit();
+        em.close();
+    }
+}

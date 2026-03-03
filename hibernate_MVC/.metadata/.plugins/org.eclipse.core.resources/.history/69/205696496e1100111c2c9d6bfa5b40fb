@@ -1,0 +1,55 @@
+package com.lpu;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
+
+@Controller //take request from client and send response to the client(client/browser)
+public class MyController {
+	
+	@RequestMapping("/hi")
+	public String takeReqHi() {
+		return "page.jsp";
+	}
+	
+	@RequestMapping("/login")
+	public String getLogin(Model model) {
+		return "login.jsp";
+	}
+	
+	@RequestMapping("/logout")
+	public String getlogout() {
+		return "logout.jsp";
+	}
+	
+	@RequestMapping("/data")
+	public String sendData(Model model) {
+		model.addAttribute("name", "raju");
+		model.addAttribute("phone", 888);
+		return "display.jsp";
+	}
+	
+	@RequestMapping("/data1")
+	public ModelAndView sendDataTo(ModelAndView mv) {
+		mv.addObject("name", "rishi"); //setting data 
+		mv.addObject("phone", 999);
+		mv.setViewName("display.jsp");
+		return mv;
+	}
+	
+	@RequestMapping("/reg")
+	public void register(
+			@RequestParam(value = "n") String name, 
+			@RequestParam(value = "p") String phone,
+			@RequestParam(value = "e") String email) {
+		
+		ModelAndView mView = new ModelAndView();
+		mView.addObject("name", name);
+		mView.addObject("phone", phone);
+		mView.addObject("email", email);
+		mView.setView("display2.jsp");
+		System.out.println(name+" "+phone+" "+email);
+	}
+}

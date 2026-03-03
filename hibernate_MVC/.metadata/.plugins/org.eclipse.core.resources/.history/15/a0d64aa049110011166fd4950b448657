@@ -1,0 +1,10 @@
+package com.lpu;
+
+import org.springframework.stereotype.Controller;
+
+@Controller //take request from client and send response to the client(client/browser)
+public class MyController {
+	public String takeReqHi() {
+		return "page.html";
+	}
+}

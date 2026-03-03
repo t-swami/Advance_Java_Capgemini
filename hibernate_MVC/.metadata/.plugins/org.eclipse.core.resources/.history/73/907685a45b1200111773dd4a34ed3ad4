@@ -1,0 +1,5 @@
+package com.lpu;
+@Entity
+public class Student1 {
+
+}

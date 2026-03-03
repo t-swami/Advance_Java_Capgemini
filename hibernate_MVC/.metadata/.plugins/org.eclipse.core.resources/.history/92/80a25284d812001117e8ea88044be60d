@@ -1,0 +1,23 @@
+package com.lpu;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.EntityTransaction;
+@Component
+public class Dao {
+	@Autowired
+	EntityManagerFactory emf;
+	
+	public void addRegister(Employee e) {
+		EntityManager em = emf.createEntityManager();
+		EntityTransaction et = em.getTransaction();
+		
+		et.begin();
+		em.persist(e);
+		et.commit();
+	}
+}

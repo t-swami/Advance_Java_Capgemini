@@ -1,0 +1,28 @@
+package com.lpu.config;
+
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.ViewResolver;
+import org.springframework.web.servlet.view.InternalResourceViewResolver;
+
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
+
+@Configuration
+@ComponentScan(basePackages = "com.lpu")
+public class MyConfig {
+	@Bean
+	public EntityManagerFactory getEmf() {
+		return Persistence.createEntityManagerFactory("dev");
+	}
+	
+	@Bean
+	public ViewResolver view() {
+		InternalResourceViewResolver mv= new InternalResourceViewResolver();
+		mv.setPrefix("/WEB-INF/view");
+		mv.setSuffix(".jsp");
+		return mv;
+	}
+}

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Rename resource &apos;hibeenet2&apos; to &apos;hibernet2&apos;" description="Rename resource &apos;hibeenet2&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="/hibeenet2" name="hibernet2" stamp="1770868762357" updateReferences="true"/>&#x0A;<refactoring comment="Rename resource &apos;hibernet2&apos; to &apos;hibernet_BiDirectional&apos;" description="Rename resource &apos;hibernet2&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="/hibernet2" name="hibernet_BiDirectional" stamp="1770868930374" updateReferences="true"/>
+</session>

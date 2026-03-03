@@ -1,0 +1,38 @@
+package com.lpu;
+
+import java.security.PrivateKey;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.ModelAndView;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.EntityTransaction;
+@Controller
+public class MyController {
+	
+	@Autowired 
+	EntityManagerFactory emf;
+	
+	
+	@RequestMapping("/register")
+	public ModelAndView getRis(@ModelAttribute Student1 s) {
+		
+		EntityManager em = emf.createEntityManager();
+		EntityTransaction et = em.getTransaction();
+		
+		et.begin();
+		em.persist(s);
+		et.commit();
+		
+		ModelAndView mv = new ModelAndView();
+		mv.addObject("id", s.getId());
+		mv.addObject("name", s.getName());
+		mv.addObject("phone", s.getPhone());
+		mv.setViewName("display.jsp");
+		return mv;
+	}
+}

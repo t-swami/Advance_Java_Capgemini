@@ -1,0 +1,13 @@
+package com.lpu;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller //take request from client and send response to the client(client/browser)
+public class MyController {
+	
+	@RequestMapping("/hi")
+	public String takeReqHi() {
+		return "page.jsp";
+	}
+}

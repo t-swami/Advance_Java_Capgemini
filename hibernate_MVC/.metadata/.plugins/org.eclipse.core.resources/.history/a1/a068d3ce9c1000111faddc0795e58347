@@ -1,0 +1,17 @@
+package com.lpu.entities;
+
+import java.util.List;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+
+@Entity
+public class Categories {
+	@Id
+	private int category_id;
+	private String category_name;
+	private String category_type;
+	@OneToMany
+	private List<Products> products;
+}

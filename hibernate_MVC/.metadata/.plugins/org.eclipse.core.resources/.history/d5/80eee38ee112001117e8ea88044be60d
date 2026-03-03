@@ -1,0 +1,36 @@
+package com.lpu;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.ModelAndView;
+
+@Controller
+@Component
+public class controller {
+	@Autowired
+	private Dao d;
+
+	
+	@RequestMapping("reg")
+	public String regi() {
+		return "register";
+	}
+	
+	@RequestMapping("save")
+	public String regis(@ModelAttribute("e") Employee e) {
+		
+		d.addRegister(e);
+		
+//		ModelAndView mv = new ModelAndView();
+//		mv.addObject("id", e.getId());
+//		mv.addObject("name", e.getName());
+//		mv.addObject("phone", e.getPhone());
+//		mv.addObject("email", e.getEmail());
+//		mv.setViewName("displayAll");
+		
+		return "displayAll";
+	}
+}
